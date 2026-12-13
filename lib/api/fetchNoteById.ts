@@ -1,0 +1,1 @@
+export { fetchNoteById } from '../api';
