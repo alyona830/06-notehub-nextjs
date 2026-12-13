@@ -1,3 +1,5 @@
+import ReactPaginate from 'react-paginate';
+
 import css from './Pagination.module.css';
 
 interface PaginationProps {
@@ -15,26 +17,22 @@ export default function Pagination({
     return null;
   }
 
-  const pages: number[] = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const handlePageChange = ({ selected }: { selected: number }): void => {
+    onPageChange(selected + 1);
+  };
 
   return (
-    <ul className={css.pagination}>
-      {pages.map((page) => (
-        <li
-          key={page}
-          className={page === currentPage ? css.active : undefined}
-        >
-          <a
-            href="#"
-            onClick={(event) => {
-              event.preventDefault();
-              onPageChange(page);
-            }}
-          >
-            {page}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ReactPaginate
+      pageCount={totalPages}
+      pageRangeDisplayed={5}
+      marginPagesDisplayed={1}
+      onPageChange={handlePageChange}
+      forcePage={currentPage - 1}
+      containerClassName={css.pagination}
+      activeClassName={css.active}
+      previousLabel="←"
+      nextLabel="→"
+      breakLabel="..."
+    />
   );
 }

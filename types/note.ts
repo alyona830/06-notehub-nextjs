@@ -16,8 +16,3 @@ export interface NewNote {
 }
 
 export type NewNoteData = NewNote;
-
-export interface FetchNotesResponse {
-  notes: Note[];
-  totalPages: number;
-}

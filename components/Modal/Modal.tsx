@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 import css from './Modal.module.css';
 
@@ -14,6 +15,9 @@ export default function Modal({
   onClose,
 }: ModalProps): React.JSX.Element {
   useEffect(() => {
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         onClose();
@@ -23,6 +27,7 @@ export default function Modal({
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = originalOverflow;
     };
   }, [onClose]);
 
@@ -34,13 +39,14 @@ export default function Modal({
     }
   };
 
-  return (
+  return createPortal(
     <div
       className={css.backdrop}
       onClick={handleBackdropClick}
       role="presentation"
     >
       <div className={css.modal}>{children}</div>
-    </div>
+    </div>,
+    document.body
   );
 }
